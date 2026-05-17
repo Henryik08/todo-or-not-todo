@@ -34,7 +34,7 @@ class TodoList {
   }
 
   // Add Todo : Returns Result<TodoItem> so the caller can inspect the newly created task.
-  addTodo(task: string, dueDate?: Date): Result<TodoItem> {
+  public addTodo(task: string, dueDate?: Date): Result<TodoItem> {
     if (!task.trim()) {
       return fail("Task description cannot be empty.");
     }
@@ -49,7 +49,7 @@ class TodoList {
   }
 
   // Complete Todo : Result<TodoItem> returns the updated item on success.
-  completeTodo(id: TodoId): Result<TodoItem> {
+  public completeTodo(id: TodoId): Result<TodoItem> {
     const result = this.findById(id);
     if (!result.success) return result; // bubble up "not found"
 
@@ -61,7 +61,7 @@ class TodoList {
   }
 
   // Remove Todo : Result<boolean> true signals the item was actually deleted.
-  removeTodo(id: TodoId): Result<boolean> {
+  public  removeTodo(id: TodoId): Result<boolean> {
     const index = this.todos.findIndex((t) => t.id === id);
     if (index === -1) {
       return fail(`Todo with id "${id}" not found.`);
@@ -71,17 +71,17 @@ class TodoList {
   }
 
   // List : Hands out a duplicate, the real array stays untouched.
-  listTodos(): TodoItem[] {
+  public listTodos(): TodoItem[] {
     return [...this.todos];
   }
 
   // Filter by status : Uses the TodoStatus union, only "completed" or "pending" are valid inputs.
-  filterByStatus(status: TodoStatus): TodoItem[] {
+  public filterByStatus(status: TodoStatus): TodoItem[] {
     return this.todos.filter((t) => status === "completed" ? t.completed : !t.completed);
   }
 
   // Update Todo : Result<TodoItem> returns the updated item on success.
-  updateTodo(id: TodoId, newTask: string, newDueDate?: Date): Result<TodoItem> {
+  public updateTodo(id: TodoId, newTask: string, newDueDate?: Date): Result<TodoItem> {
     if (!newTask.trim()) {
       return fail("Updated task description cannot be empty.");
     }
@@ -95,7 +95,7 @@ class TodoList {
   }
 
   // Clear completed : Result<number> returns how many tasks were removed.
-  clearCompleted(): Result<number> {
+  public clearCompleted(): Result<number> {
     const before = this.todos.length;
     this.todos = this.todos.filter((t) => !t.completed);
     const removed = before - this.todos.length;
